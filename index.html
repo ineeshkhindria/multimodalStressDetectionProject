@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mental Health Stress Detection Using AI</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Inter',sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+background:radial-gradient(circle at 20% 20%, #0c1c3a, #050816 60%);
+color:white;
+overflow-x:hidden;
+}
+
+/* NAVBAR */
+
+nav{
+position:fixed;
+top:0;
+width:100%;
+padding:20px 8%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+background:rgba(5,8,22,0.75);
+backdrop-filter:blur(18px);
+z-index:1000;
+border-bottom:1px solid rgba(255,255,255,0.08);
+}
+
+nav .logo{
+font-weight:800;
+font-size:22px;
+background:linear-gradient(90deg,#4da3ff,#b66dff,#00ffd5);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+nav ul{
+list-style:none;
+display:flex;
+gap:40px;
+}
+
+nav ul li{
+font-size:14px;
+letter-spacing:1px;
+color:#bbb;
+cursor:pointer;
+transition:0.3s;
+}
+
+nav ul li:hover{
+color:white;
+}
+
+/* SECTION */
+
+section{
+padding:170px 8%;
+}
+
+/* HERO */
+
+.hero{
+padding-top:230px;
+text-align:center;
+}
+
+.badge{
+display:inline-block;
+padding:8px 24px;
+border-radius:30px;
+font-size:12px;
+background:linear-gradient(90deg,#4da3ff,#b66dff);
+margin-bottom:30px;
+}
+
+.hero h1{
+font-size:72px;
+font-weight:800;
+background:linear-gradient(90deg,#4da3ff,#b66dff,#00ffd5);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+margin-bottom:30px;
+}
+
+.hero p{
+font-size:20px;
+color:#cbd4ff;
+max-width:900px;
+margin:auto;
+line-height:1.6;
+}
+
+/* CARDS */
+
+.grid{
+display:grid;
+grid-template-columns:1.5fr 1fr;
+gap:50px;
+margin-top:100px;
+}
+
+.card, .small-card, .info-card{
+background:linear-gradient(145deg,rgba(255,255,255,0.06),rgba(255,255,255,0.02));
+border-radius:30px;
+padding:50px;
+border:1px solid rgba(77,163,255,0.4);
+backdrop-filter:blur(20px);
+box-shadow:0 0 50px rgba(77,163,255,0.15);
+}
+
+.small-card{
+padding:30px;
+margin-bottom:30px;
+}
+
+.card h2, .small-card h3, .info-card h3{
+background:linear-gradient(90deg,#4da3ff,#b66dff);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+margin-bottom:20px;
+}
+
+.card p, .small-card p, .info-card p{
+color:#d2d8ff;
+line-height:1.7;
+}
+
+/* METHODOLOGY */
+
+.method-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:40px;
+margin-top:80px;
+}
+
+.method-card{
+background:linear-gradient(145deg,rgba(255,255,255,0.06),rgba(255,255,255,0.02));
+padding:50px;
+border-radius:30px;
+border:1px solid rgba(182,109,255,0.4);
+box-shadow:0 0 40px rgba(182,109,255,0.2);
+text-align:center;
+transition:0.3s;
+}
+
+.method-card:hover{
+transform:translateY(-8px);
+}
+
+/* RESULTS */
+
+.results-box{
+margin-top:120px;
+background:linear-gradient(145deg,rgba(255,255,255,0.06),rgba(255,255,255,0.02));
+border-radius:40px;
+padding:60px;
+border:2px solid rgba(77,163,255,0.7);
+box-shadow:0 0 60px rgba(77,163,255,0.25);
+}
+
+.results-box h2{
+text-align:center;
+margin-bottom:60px;
+font-size:40px;
+background:linear-gradient(90deg,#4da3ff,#00ffd5);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+canvas{
+background:rgba(0,0,0,0.35);
+padding:30px;
+border-radius:25px;
+margin-bottom:80px;
+}
+
+/* MODEL SELECTION */
+
+.model-selection{
+background:linear-gradient(145deg,rgba(255,255,255,0.05),rgba(255,255,255,0.02));
+padding:60px;
+border-radius:35px;
+border:1px solid rgba(0,255,213,0.4);
+box-shadow:0 0 50px rgba(0,255,213,0.2);
+}
+
+.model-selection h3{
+font-size:28px;
+margin-bottom:25px;
+background:linear-gradient(90deg,#00ffd5,#4da3ff);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.model-selection p{
+margin-bottom:20px;
+color:#d4dcff;
+line-height:1.8;
+}
+
+/* TEAM SECTION */
+
+.team-section{
+margin-top:120px;
+display:flex;
+justify-content:center;
+gap:60px;
+flex-wrap:wrap;
+}
+
+.info-card{
+width:350px;
+text-align:center;
+border:1px solid rgba(0,255,213,0.5);
+box-shadow:0 0 50px rgba(0,255,213,0.15);
+}
+
+footer{
+margin-top:140px;
+padding:40px;
+text-align:center;
+color:#888;
+font-size:14px;
+border-top:1px solid rgba(255,255,255,0.05);
+}
+
+</style>
+</head>
+
+<body>
+
+<nav>
+<div class="logo">PBL 2026</div>
+<ul>
+<li><a href="#problem" style="color:inherit;text-decoration:none;">PROBLEM</a></li>
+<li><a href="#methodology" style="color:inherit;text-decoration:none;">METHODOLOGY</a></li>
+<li><a href="#results" style="color:inherit;text-decoration:none;">RESULTS</a></li>
+<li><a href="#team" style="color:inherit;text-decoration:none;">TEAM</a></li>
+</ul>
+</nav>
+
+<section class="hero">
+<div class="badge">AI Multimodal Research</div>
+<h1>Mental Health Stress Detection Using AI</h1>
+<p>
+A multimodal deep learning framework analyzing textual, vocal, and facial cues using advanced transformer models and weighted fusion to accurately detect psychological stress.
+</p>
+</section>
+
+<section id="problem">
+
+<div class="grid">
+
+<div class="card">
+<h2>Problem Statement</h2>
+<p>
+Traditional stress detection methods rely on isolated signals such as questionnaires or speech analysis alone. These systems lack robustness and generalization. This project introduces a multimodal AI system integrating text, speech, and facial emotion recognition to improve predictive accuracy and reliability.
+</p>
+</div>
+
+<div>
+<div class="small-card">
+<h3>Literature Review</h3>
+<p>
+Studied LSTM, BERT, RoBERTa for textual modeling; CNN-RNN hybrids for speech processing; and VGG-Face / MobileNet architectures for facial emotion recognition.
+</p>
+</div>
+
+<div class="small-card">
+<h3>Innovation</h3>
+<p>
+Implemented weighted multimodal fusion (0.4 text, 0.3 audio, 0.3 face) combining contextual embeddings with temporal and spatial features.
+</p>
+</div>
+</div>
+
+</div>
+
+</section>
+
+<section id="methodology">
+
+<h2 style="text-align:center;font-size:40px;background:linear-gradient(90deg,#4da3ff,#b66dff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">
+System Methodology
+</h2>
+
+<div class="method-grid">
+
+<div class="method-card">
+<h3>Data Processing</h3>
+<p>Reddit, DAIC-WOZ, RAVDESS, FER2013 datasets with tokenization, MFCC extraction, and facial alignment.</p>
+</div>
+
+<div class="method-card">
+<h3>Model Architecture</h3>
+<p>LSTM, BERT, RoBERTa (Text), CNN-RNN (Speech), MobileNet & VGG-Face (Facial).</p>
+</div>
+
+<div class="method-card">
+<h3>Fusion Strategy</h3>
+<p>Probability-weighted fusion and threshold-based binary stress classification.</p>
+</div>
+
+</div>
+
+</section>
+
+<section id="results">
+
+<div class="results-box">
+
+<h2>Results & Analysis</h2>
+
+<canvas id="modalityChart"></canvas>
+<canvas id="fusionChart"></canvas>
+<canvas id="modelComparison"></canvas>
+
+<div class="model-selection">
+
+<h3>Model Evaluation & Selection Strategy</h3>
+
+<p>
+Models were evaluated using Accuracy, Precision, Recall, and F1-score across validation datasets. Transformer-based RoBERTa outperformed LSTM due to superior contextual representation.
+</p>
+
+<p>
+CNN-RNN effectively captured temporal vocal stress patterns, while MobileNet provided computationally efficient facial emotion recognition.
+</p>
+
+<p>
+Final selection prioritized generalization stability and cross-modal performance improvement. The multimodal fusion achieved the highest overall accuracy of 92%.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="team">
+
+<div class="team-section">
+
+<div class="info-card">
+<h3>Project Guide</h3>
+<p>Dr. Ajay Kumar</p>
+<p>Department of Computer Science</p>
+</div>
+
+<div class="info-card">
+<h3>Project By</h3>
+<p>Ineesh Khindria</p>
+<p>Registration No: 2427030632</p>
+<p>B.Tech CSE</p>
+</div>
+
+</div>
+
+</section>
+
+<footer>
+© 2026 Project Based Learning | Multimodal Mental Health AI System
+</footer>
+
+<script>
+
+new Chart(document.getElementById('modalityChart'), {
+type:'bar',
+data:{
+labels:['Test 1','Test 2','Test 3'],
+datasets:[
+{label:'Text',data:[0.88,0.12,0.60],backgroundColor:'#4da3ff'},
+{label:'Audio',data:[0.76,0.20,0.55],backgroundColor:'#b66dff'},
+{label:'Face',data:[0.65,0.05,0.45],backgroundColor:'#00ffd5'}
+]
+},
+options:{plugins:{legend:{labels:{color:'white'}}},scales:{x:{ticks:{color:'white'}},y:{ticks:{color:'white'},min:0,max:1}}}
+});
+
+new Chart(document.getElementById('fusionChart'), {
+type:'line',
+data:{labels:['Test 1','Test 2','Test 3'],datasets:[{label:'Fusion Probability',data:[0.78,0.12,0.54],borderColor:'#00ffd5',backgroundColor:'rgba(0,255,213,0.2)',fill:true,tension:0.4}]},
+options:{plugins:{legend:{labels:{color:'white'}}},scales:{x:{ticks:{color:'white'}},y:{ticks:{color:'white'},min:0,max:1}}}
+});
+
+new Chart(document.getElementById('modelComparison'), {
+type:'bar',
+data:{labels:['LSTM','BERT','RoBERTa','CNN-RNN','VGG-Face','MobileNet','Fusion'],datasets:[{label:'Accuracy (%)',data:[82,88,90,85,84,86,92],backgroundColor:'#4da3ff'}]},
+options:{plugins:{legend:{labels:{color:'white'}}},scales:{x:{ticks:{color:'white'}},y:{ticks:{color:'white'},max:100}}}
+});
+
+</script>
+
+</body>
+</html>
